@@ -16,7 +16,7 @@ typedef struct {
     eval_result_kind_t eval_result_kind;
     union {
         double value;
-        char *err_msg;
+        char const *err_msg;
     };
 } eval_result_t;
 

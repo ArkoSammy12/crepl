@@ -17,7 +17,7 @@ typedef struct {
     ast_node_result_kind_t ast_node_result_kind;
     union {
         ast_node_t *ast_node;
-        char *err_msg;
+        char const *err_msg;
     };
 } ast_node_result_t;
 

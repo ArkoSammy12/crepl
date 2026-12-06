@@ -37,7 +37,7 @@ typedef struct {
     lex_result_kind_t lex_result_kind;
     union {
         token_list_t *value;
-        char *error_msg;
+        char const *error_msg;
     };
 } lex_result_t;
 

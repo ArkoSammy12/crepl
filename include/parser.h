@@ -52,7 +52,7 @@ typedef struct {
     parse_result_kind_t parse_result_kind;
     union {
         ast_t *value;
-        char *error_msg;
+        char const *error_msg;
     };
 } parse_result_t;
 
