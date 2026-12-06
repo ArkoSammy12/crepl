@@ -37,7 +37,7 @@ static ast_node_result_t parse_term(token_list_t *tokens);
 
 static ast_node_result_t parse_factor(token_list_t *tokens);
 
-static ast_node_result_t allocate_ast_node(ast_node_t const ast_node) {
+static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
     ast_node_t *node = calloc(1, sizeof(ast_node_t));
     if (node == nullptr) {
         return (ast_node_result_t) {
@@ -196,7 +196,7 @@ static ast_node_result_t parse_expression_rest(token_list_t *tokens, ast_node_t 
             return rhs;
         }
         case AST_NODE_OK: {
-            ast_node_result_t const new_lhs = allocate_ast_node((ast_node_t) {
+            ast_node_result_t const new_lhs = make_ast_node((ast_node_t) {
                 .ast_node_kind = PARSER_BINARY_OPERATION,
                 .binary_operation = {
                     .binary_operator = (binary_operator_t) optional_binary_operator,
@@ -293,7 +293,7 @@ static ast_node_result_t parse_term_rest(token_list_t *tokens, ast_node_t *lhs) 
             return rhs;
         }
         case AST_NODE_OK: {
-            ast_node_result_t const new_lhs = allocate_ast_node((ast_node_t) {
+            ast_node_result_t const new_lhs = make_ast_node((ast_node_t) {
                 .ast_node_kind = PARSER_BINARY_OPERATION,
                 .binary_operation = {
                     .binary_operator = (binary_operator_t) optional_binary_operator,
@@ -363,7 +363,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
                         return node_result;
                     }
                     case AST_NODE_OK: {
-                        return allocate_ast_node((ast_node_t) {
+                        return make_ast_node((ast_node_t) {
                             .ast_node_kind = PARSER_UNARY_OPERATION,
                             .unary_operation = {
                                 .unary_operator = PARSER_PLUS,
@@ -381,7 +381,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
                         return node_result;
                     }
                     case AST_NODE_OK: {
-                        return allocate_ast_node((ast_node_t) {
+                        return make_ast_node((ast_node_t) {
                             .ast_node_kind = PARSER_UNARY_OPERATION,
                             .unary_operation = {
                                 .unary_operator = PARSER_NEGATE,
@@ -401,7 +401,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
     ast_node_t *lhs = nullptr;
     switch (polled_token.token_kind) {
         case LEXER_NUMBER: {
-            ast_node_result_t const operand_node = allocate_ast_node((ast_node_t) {
+            ast_node_result_t const operand_node = make_ast_node((ast_node_t) {
                 .ast_node_kind = PARSER_OPERAND,
                 .operand = {
                     .value = polled_token.value
@@ -479,7 +479,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
                 return rhs;
             }
             case AST_NODE_OK: {
-                return allocate_ast_node((ast_node_t) {
+                return make_ast_node((ast_node_t) {
                     .ast_node_kind = PARSER_BINARY_OPERATION,
                     .binary_operation = {
                         .binary_operator = PARSER_POWER,
