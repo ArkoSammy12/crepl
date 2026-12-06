@@ -105,10 +105,10 @@ bool token_list_expect(token_list_t *token_list, const token_t expected) {
     token_t const polled = token_list_poll(token_list);
     switch (polled.token_kind) {
         case NUMBER: {
-            return expected.token_kind == NUMBER && polled.value == expected.value;
+            return expected.token_kind == NUMBER;
         }
         case OPERATOR: {
-            return expected.token_kind == OPERATOR && polled.operator == expected.operator;
+            return expected.token_kind == OPERATOR;
         }
         case LEFT_PARENTHESIS: {
             return expected.token_kind == LEFT_PARENTHESIS;
