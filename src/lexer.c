@@ -7,10 +7,11 @@ lex_result_t lexer_tokenize(char const *line) {
     token_list_t *tokens = token_list_create();
     if (tokens == nullptr) {
         return (lex_result_t) {
-            .lex_result_kind = ERROR,
+            .lex_result_kind = LEXER_ERROR,
             .error_msg = "Failed to create token list"
         };
     }
+
     for (int i = 0; line[i] != 0; i++) {
         char const c = line[i];
         if (c >= '0' && c <= '9') {
@@ -19,7 +20,7 @@ lex_result_t lexer_tokenize(char const *line) {
             char *num = calloc(num_capacity, sizeof(char));
             if (num == nullptr) {
                 return (lex_result_t) {
-                    .lex_result_kind = ERROR,
+                    .lex_result_kind = LEXER_ERROR,
                     .error_msg = "Failed to allocate number token"
                 };
             }
@@ -49,7 +50,7 @@ lex_result_t lexer_tokenize(char const *line) {
                         free(num);
                         token_list_destroy(tokens);
                         return (lex_result_t) {
-                            .lex_result_kind = ERROR,
+                            .lex_result_kind = LEXER_ERROR,
                             .error_msg = "Failed to re-allocate number token"
                         };
                     }
@@ -59,18 +60,18 @@ lex_result_t lexer_tokenize(char const *line) {
             }
             num[num_length] = 0;
 
-            char *trailing;
+            char *trailing = nullptr;
             double const value = strtod(num, &trailing);
-            if (value == 0.0) {
+            if (num == trailing) {
                 free(num);
                 token_list_destroy(tokens);
                 return (lex_result_t) {
-                    .lex_result_kind = ERROR,
+                    .lex_result_kind = LEXER_ERROR,
                     .error_msg = "Invalid number token"
                 };
             }
             token_list_offer(tokens, (token_t) {
-                .token_kind = NUMBER,
+                .token_kind = LEXER_NUMBER,
                 .value = value
             });
             free(num);
@@ -78,55 +79,55 @@ lex_result_t lexer_tokenize(char const *line) {
             switch (c) {
                 case '-': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = OPERATOR,
-                        .operator = MINUS
+                        .token_kind = LEXER_OPERATOR,
+                        .operator = LEXER_MINUS
                     });
                     break;
                 }
                 case '+': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = OPERATOR,
-                        .operator = PLUS
+                        .token_kind = LEXER_OPERATOR,
+                        .operator = LEXER_PLUS
                     });
                     break;
                 }
                 case '*': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = OPERATOR,
-                        .operator = TIMES
+                        .token_kind = LEXER_OPERATOR,
+                        .operator = LEXER_TIMES
                     });
                     break;
                 }
                 case '/': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = OPERATOR,
-                        .operator = DIVIDE
+                        .token_kind = LEXER_OPERATOR,
+                        .operator = LEXER_DIVIDE
                     });
                     break;
                 }
                 case '%': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = OPERATOR,
-                        .operator = MODULO
+                        .token_kind = LEXER_OPERATOR,
+                        .operator = LEXER_MODULO
                     });
                     break;
                 }
                 case '^': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = OPERATOR,
-                        .operator = POWER
+                        .token_kind = LEXER_OPERATOR,
+                        .operator = LEXER_POWER
                     });
                     break;
                 }
                 case '(': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = LEFT_PARENTHESIS,
+                        .token_kind = LEXER_LEFT_PARENTHESIS,
                     });
                     break;
                 }
                 case ')': {
                     token_list_offer(tokens, (token_t) {
-                        .token_kind = RIGHT_PARENTHESIS,
+                        .token_kind = LEXER_RIGHT_PARENTHESIS,
                     });
                     break;
                 }
@@ -134,7 +135,7 @@ lex_result_t lexer_tokenize(char const *line) {
                     if (!isspace(c)) {
                         token_list_destroy(tokens);
                         return (lex_result_t) {
-                            .lex_result_kind = ERROR,
+                            .lex_result_kind = LEXER_ERROR,
                             .error_msg = "Invalid token"
                         };
                     }
@@ -142,8 +143,9 @@ lex_result_t lexer_tokenize(char const *line) {
             }
         }
     }
+
     return (lex_result_t) {
-        .lex_result_kind = OK,
+        .lex_result_kind = LEXER_OK,
         .value = tokens
     };
 }

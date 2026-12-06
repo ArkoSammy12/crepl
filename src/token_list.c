@@ -13,15 +13,6 @@ struct token_list {
     token_list_node_t *first;
 };
 
-token_list_t *token_list_create() {
-    token_list_t *list = calloc(1, sizeof(token_list_t));
-    if (list == nullptr) {
-        return nullptr;
-    }
-    list->first = nullptr;
-    return list;
-}
-
 static void token_list_destroy_node(token_list_node_t *node) {
     if (node == nullptr) {
         return;
@@ -40,6 +31,15 @@ static void token_list_destroy_nodes(token_list_node_t *node) {
     token_list_destroy_node(node);
 }
 
+token_list_t *token_list_create() {
+    token_list_t *list = calloc(1, sizeof(token_list_t));
+    if (list == nullptr) {
+        return nullptr;
+    }
+    list->first = nullptr;
+    return list;
+}
+
 void token_list_destroy(token_list_t *token_list) {
     if (token_list == nullptr) {
         return;
@@ -49,18 +49,19 @@ void token_list_destroy(token_list_t *token_list) {
 }
 
 token_t token_list_peek(token_list_t const *token_list) {
-    if (token_list == nullptr) {
+    if (token_list == nullptr || token_list->first == nullptr) {
         return (token_t) {
-            .token_kind = EOL,
+            .token_kind = LEXER_EOL,
         };
     }
+
     return token_list->first->token;
 }
 
 token_t token_list_poll(token_list_t *token_list) {
     if (token_list == nullptr || token_list->first == nullptr) {
         return (token_t) {
-            .token_kind = EOL,
+            .token_kind = LEXER_EOL,
         };
     }
 
@@ -104,20 +105,20 @@ bool token_list_expect(token_list_t *token_list, const token_t expected) {
     }
     token_t const polled = token_list_poll(token_list);
     switch (polled.token_kind) {
-        case NUMBER: {
-            return expected.token_kind == NUMBER;
+        case LEXER_NUMBER: {
+            return expected.token_kind == LEXER_NUMBER;
         }
-        case OPERATOR: {
-            return expected.token_kind == OPERATOR;
+        case LEXER_OPERATOR: {
+            return expected.token_kind == LEXER_OPERATOR;
         }
-        case LEFT_PARENTHESIS: {
-            return expected.token_kind == LEFT_PARENTHESIS;
+        case LEXER_LEFT_PARENTHESIS: {
+            return expected.token_kind == LEXER_LEFT_PARENTHESIS;
         }
-        case RIGHT_PARENTHESIS: {
-            return expected.token_kind == RIGHT_PARENTHESIS;
+        case LEXER_RIGHT_PARENTHESIS: {
+            return expected.token_kind == LEXER_RIGHT_PARENTHESIS;
         }
-        case EOL: {
-            return expected.token_kind == EOL;
+        case LEXER_EOL: {
+            return expected.token_kind == LEXER_EOL;
         }
     }
     return false;

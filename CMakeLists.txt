@@ -7,6 +7,7 @@ set(SOURCES
         src/main.c
         src/lexer.c
         src/token_list.c
+        src/parser.c
 )
 
 add_executable(crepl ${SOURCES})

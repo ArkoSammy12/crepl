@@ -4,20 +4,20 @@
 #include "token_list.h"
 
 typedef enum {
-    PLUS,
-    MINUS,
-    TIMES,
-    DIVIDE,
-    MODULO,
-    POWER
+    LEXER_PLUS,
+    LEXER_MINUS,
+    LEXER_TIMES,
+    LEXER_DIVIDE,
+    LEXER_MODULO,
+    LEXER_POWER
 } operator_t;
 
 typedef enum {
-    NUMBER,
-    OPERATOR,
-    LEFT_PARENTHESIS,
-    RIGHT_PARENTHESIS,
-    EOL
+    LEXER_NUMBER,
+    LEXER_OPERATOR,
+    LEXER_LEFT_PARENTHESIS,
+    LEXER_RIGHT_PARENTHESIS,
+    LEXER_EOL
 } token_kind_t;
 
 typedef struct token {
@@ -29,8 +29,8 @@ typedef struct token {
 } token_t;
 
 typedef enum {
-    OK,
-    ERROR
+    LEXER_OK,
+    LEXER_ERROR
 } lex_result_kind_t;
 
 typedef struct {
