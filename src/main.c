@@ -32,15 +32,15 @@ static char *read_line(char *prompt) {
         return NULL;
     }
     for (int c = getchar(); c != '\n' && c != EOF; c = getchar()) {
-         if (length >= capacity - 1) {
-             capacity *= 2;
-             char *temp = realloc(buff, capacity);
-             if (temp == NULL) {
-                 free(buff);
-                 return NULL;
-             }
-             buff = temp;
-         }
+        if (length >= capacity - 1) {
+            capacity *= 2;
+            char *temp = realloc(buff, capacity);
+            if (temp == NULL) {
+                free(buff);
+                return NULL;
+            }
+            buff = temp;
+        }
         buff[length++] = (char) c;
     }
     buff[length] = 0;
