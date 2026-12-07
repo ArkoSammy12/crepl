@@ -184,7 +184,7 @@ int main() {
     while (true) {
         char *in = read_line("crepl");
         if (in == NULL) {
-            printf("Invalid input!");
+            printf("Invalid input!\n");
             continue;
         }
         if (strcmp(in, "exit") == 0) {
