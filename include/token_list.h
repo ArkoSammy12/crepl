@@ -1,6 +1,8 @@
 #ifndef CREPL_TOKEN_LIST_H
 #define CREPL_TOKEN_LIST_H
 
+#include <stdbool.h>
+
 typedef struct token_list token_list_t;
 
 typedef struct token token_t;

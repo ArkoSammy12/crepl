@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.4)
 project(crepl C)
 
-set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD 17)
 
 set(SOURCES
         src/main.c

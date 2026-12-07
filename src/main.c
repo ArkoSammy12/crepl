@@ -21,23 +21,23 @@ typedef struct {
 } eval_result_t;
 
 static char *read_line(char *prompt) {
-    if (prompt != nullptr) {
+    if (prompt != NULL) {
         printf("%s", prompt);
     }
     printf(">");
     size_t capacity = 10;
     size_t length = 0;
     char *buff = calloc(capacity, sizeof(char));
-    if (buff == nullptr) {
-        return nullptr;
+    if (buff == NULL) {
+        return NULL;
     }
     for (int c = getchar(); c != '\n' && c != EOF; c = getchar()) {
          if (length >= capacity - 1) {
              capacity *= 2;
              char *temp = realloc(buff, capacity);
-             if (temp == nullptr) {
+             if (temp == NULL) {
                  free(buff);
-                 return nullptr;
+                 return NULL;
              }
              buff = temp;
          }
@@ -48,7 +48,7 @@ static char *read_line(char *prompt) {
 }
 
 static eval_result_t evaluate_ast_node(ast_node_t const *node) {
-    if (node == nullptr) {
+    if (node == NULL) {
         return (eval_result_t) {
             .eval_result_kind = EVAL_ERROR,
             .err_msg = "Missing AST node"
@@ -164,14 +164,14 @@ static eval_result_t evaluate_ast_node(ast_node_t const *node) {
 }
 
 static eval_result_t evaluate_ast(ast_t const *ast) {
-    if (ast == nullptr) {
+    if (ast == NULL) {
         return (eval_result_t) {
             .eval_result_kind = EVAL_ERROR,
             .err_msg = "Missing AST"
         };
     }
     ast_node_t const *root = parser_get_ast_root(ast);
-    if (root == nullptr) {
+    if (root == NULL) {
         return (eval_result_t) {
             .eval_result_kind = EVAL_ERROR,
             .err_msg = "Missing root AST node"
@@ -183,7 +183,7 @@ static eval_result_t evaluate_ast(ast_t const *ast) {
 int main() {
     while (true) {
         char *in = read_line("crepl");
-        if (in == nullptr) {
+        if (in == NULL) {
             free(in);
             continue;
         }

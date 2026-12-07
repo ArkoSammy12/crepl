@@ -14,18 +14,18 @@ struct token_list {
 };
 
 static void token_list_destroy_node(token_list_node_t *node) {
-    if (node == nullptr) {
+    if (node == NULL) {
         return;
     }
-    node->next = nullptr;
+    node->next = NULL;
     free(node);
 }
 
 static void token_list_destroy_nodes(token_list_node_t *node) {
-    if (node == nullptr) {
+    if (node == NULL) {
         return;
     }
-    if (node->next != nullptr) {
+    if (node->next != NULL) {
         token_list_destroy_nodes(node->next);
     }
     token_list_destroy_node(node);
@@ -33,15 +33,15 @@ static void token_list_destroy_nodes(token_list_node_t *node) {
 
 token_list_t *token_list_create() {
     token_list_t *list = calloc(1, sizeof(token_list_t));
-    if (list == nullptr) {
-        return nullptr;
+    if (list == NULL) {
+        return NULL;
     }
-    list->first = nullptr;
+    list->first = NULL;
     return list;
 }
 
 void token_list_destroy(token_list_t *token_list) {
-    if (token_list == nullptr) {
+    if (token_list == NULL) {
         return;
     }
     token_list_destroy_nodes(token_list->first);
@@ -49,7 +49,7 @@ void token_list_destroy(token_list_t *token_list) {
 }
 
 token_t token_list_peek(token_list_t const *token_list) {
-    if (token_list == nullptr || token_list->first == nullptr) {
+    if (token_list == NULL || token_list->first == NULL) {
         return (token_t) {
             .token_kind = LEXER_EOL,
         };
@@ -59,7 +59,7 @@ token_t token_list_peek(token_list_t const *token_list) {
 }
 
 token_t token_list_poll(token_list_t *token_list) {
-    if (token_list == nullptr || token_list->first == nullptr) {
+    if (token_list == NULL || token_list->first == NULL) {
         return (token_t) {
             .token_kind = LEXER_EOL,
         };
@@ -76,23 +76,23 @@ token_t token_list_poll(token_list_t *token_list) {
 }
 
 void token_list_offer(token_list_t *token_list, token_t const token) {
-    if (token_list == nullptr) {
+    if (token_list == NULL) {
         return;
     }
 
     token_list_node_t *new = calloc(1, sizeof(token_list_node_t));
-    if (new == nullptr) {
+    if (new == NULL) {
         return;
     }
     new->token = token;
-    new->next = nullptr;
+    new->next = NULL;
 
     token_list_node_t *last = token_list->first;
-    while (last != nullptr && last->next != nullptr) {
+    while (last != NULL && last->next != NULL) {
         last = last->next;
     }
 
-    if (last == nullptr) {
+    if (last == NULL) {
         token_list->first = new;
     } else {
         last->next = new;
@@ -100,7 +100,7 @@ void token_list_offer(token_list_t *token_list, token_t const token) {
 }
 
 bool token_list_expect(token_list_t *token_list, const token_t expected) {
-    if (token_list == nullptr) {
+    if (token_list == NULL) {
         return false;
     }
     token_t const polled = token_list_poll(token_list);

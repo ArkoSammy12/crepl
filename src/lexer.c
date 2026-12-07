@@ -5,7 +5,7 @@
 
 lex_result_t lexer_tokenize(char const *line) {
     token_list_t *tokens = token_list_create();
-    if (tokens == nullptr) {
+    if (tokens == NULL) {
         return (lex_result_t) {
             .lex_result_kind = LEXER_ERROR,
             .error_msg = "Failed to create token list"
@@ -18,7 +18,7 @@ lex_result_t lexer_tokenize(char const *line) {
             size_t num_capacity = 5;
             size_t num_length = 0;
             char *num = calloc(num_capacity, sizeof(char));
-            if (num == nullptr) {
+            if (num == NULL) {
                 return (lex_result_t) {
                     .lex_result_kind = LEXER_ERROR,
                     .error_msg = "Failed to allocate number token"
@@ -46,7 +46,7 @@ lex_result_t lexer_tokenize(char const *line) {
                 if (num_length >= num_capacity - 1) {
                     num_capacity *= 2;
                     char *temp = realloc(num, num_capacity);
-                    if (temp == nullptr) {
+                    if (temp == NULL) {
                         free(num);
                         token_list_destroy(tokens);
                         return (lex_result_t) {
@@ -60,7 +60,7 @@ lex_result_t lexer_tokenize(char const *line) {
             }
             num[num_length] = 0;
 
-            char *trailing = nullptr;
+            char *trailing = NULL;
             double const value = strtod(num, &trailing);
             if (num == trailing) {
                 free(num);

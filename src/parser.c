@@ -37,7 +37,7 @@ static ast_node_result_t parse_factor(token_list_t *tokens);
 
 static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
     ast_node_t *node = calloc(1, sizeof(ast_node_t));
-    if (node == nullptr) {
+    if (node == NULL) {
         return (ast_node_result_t) {
             .ast_node_result_kind = AST_NODE_ERROR,
             .err_msg = "Failed to allocate AST node"
@@ -51,7 +51,7 @@ static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
 }
 
 static void destroy_ast_node(ast_node_t *ast_node) {
-    if (ast_node == nullptr) {
+    if (ast_node == NULL) {
         return;
     }
 
@@ -60,12 +60,12 @@ static void destroy_ast_node(ast_node_t *ast_node) {
             break;
         }
         case PARSER_UNARY_OPERATION: {
-            ast_node->unary_operation.node = nullptr;
+            ast_node->unary_operation.node = NULL;
             break;
         }
         case PARSER_BINARY_OPERATION: {
-            ast_node->binary_operation.left = nullptr;
-            ast_node->binary_operation.right = nullptr;
+            ast_node->binary_operation.left = NULL;
+            ast_node->binary_operation.right = NULL;
             break;
         }
     }
@@ -74,7 +74,7 @@ static void destroy_ast_node(ast_node_t *ast_node) {
 }
 
 static void destroy_ast_nodes(ast_node_t *ast_node) {
-    if (ast_node == nullptr) {
+    if (ast_node == NULL) {
         return;
     }
 
@@ -83,16 +83,16 @@ static void destroy_ast_nodes(ast_node_t *ast_node) {
             break;
         }
         case PARSER_UNARY_OPERATION: {
-            if (ast_node->unary_operation.node != nullptr) {
+            if (ast_node->unary_operation.node != NULL) {
                 destroy_ast_nodes(ast_node->unary_operation.node);
             }
             break;
         }
         case PARSER_BINARY_OPERATION: {
-            if (ast_node->binary_operation.left != nullptr) {
+            if (ast_node->binary_operation.left != NULL) {
                 destroy_ast_nodes(ast_node->binary_operation.left);
             }
-            if (ast_node->binary_operation.right != nullptr) {
+            if (ast_node->binary_operation.right != NULL) {
                 destroy_ast_nodes(ast_node->binary_operation.right);
             }
             break;
@@ -113,7 +113,7 @@ parse_result_t parser_parse(token_list_t *tokens) {
         }
         case AST_NODE_OK: {
             ast_t *ast = calloc(1, sizeof(ast_t));
-            if (ast == nullptr) {
+            if (ast == NULL) {
                 destroy_ast_nodes(root.ast_node);
                 return (parse_result_t) {
                     .parse_result_kind = PARSER_ERROR,
@@ -136,24 +136,24 @@ parse_result_t parser_parse(token_list_t *tokens) {
 }
 
 ast_node_t *parser_get_ast_root(ast_t const *ast) {
-    if (ast == nullptr) {
-        return nullptr;
+    if (ast == NULL) {
+        return NULL;
     }
     return ast->root;
 }
 
 void parser_destroy_ast(ast_t *ast) {
-    if (ast == nullptr) {
+    if (ast == NULL) {
         return;
     }
-    if (ast->root != nullptr) {
+    if (ast->root != NULL) {
         destroy_ast_nodes(ast->root);
     }
     free(ast);
 }
 
 static ast_node_result_t parse_expression_rest(token_list_t *tokens, ast_node_t *lhs) {
-    if (tokens == nullptr) {
+    if (tokens == NULL) {
         return (ast_node_result_t) {
             .ast_node_result_kind = AST_NODE_ERROR,
             .err_msg = "No token list provided"
@@ -222,7 +222,7 @@ static ast_node_result_t parse_expression_rest(token_list_t *tokens, ast_node_t 
 }
 
 static ast_node_result_t parse_expression(token_list_t *tokens) {
-    if (tokens == nullptr) {
+    if (tokens == NULL) {
         return (ast_node_result_t) {
             .ast_node_result_kind = AST_NODE_ERROR,
             .err_msg = "No token list provided"
@@ -246,7 +246,7 @@ static ast_node_result_t parse_expression(token_list_t *tokens) {
 }
 
 static ast_node_result_t parse_term_rest(token_list_t *tokens, ast_node_t *lhs) {
-    if (tokens == nullptr) {
+    if (tokens == NULL) {
         return (ast_node_result_t) {
             .ast_node_result_kind = AST_NODE_ERROR,
             .err_msg = "No token list provided"
@@ -319,7 +319,7 @@ static ast_node_result_t parse_term_rest(token_list_t *tokens, ast_node_t *lhs) 
 }
 
 static ast_node_result_t parse_term(token_list_t *tokens) {
-    if (tokens == nullptr) {
+    if (tokens == NULL) {
         return (ast_node_result_t) {
             .ast_node_result_kind = AST_NODE_ERROR,
             .err_msg = "No token list provided"
@@ -343,7 +343,7 @@ static ast_node_result_t parse_term(token_list_t *tokens) {
 }
 
 ast_node_result_t parse_factor(token_list_t *tokens) {
-    if (tokens == nullptr) {
+    if (tokens == NULL) {
         return (ast_node_result_t) {
             .ast_node_result_kind = AST_NODE_ERROR,
             .err_msg = "No token list provided"
@@ -396,7 +396,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
     }
 
     token_t const polled_token = token_list_poll(tokens);
-    ast_node_t *lhs = nullptr;
+    ast_node_t *lhs = NULL;
     switch (polled_token.token_kind) {
         case LEXER_NUMBER: {
             ast_node_result_t const operand_node = make_ast_node((ast_node_t) {
@@ -458,7 +458,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
         }
     }
 
-    if (lhs == nullptr) {
+    if (lhs == NULL) {
         return (ast_node_result_t) {
             .ast_node_result_kind = AST_NODE_ERROR,
             .err_msg = "Unable to determine lhs"
