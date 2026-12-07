@@ -4,6 +4,13 @@
 #include <stdlib.h>
 
 lex_result_t lexer_tokenize(char const *line) {
+    if (line == NULL) {
+        return (lex_result_t) {
+            .lex_result_kind = LEXER_ERROR,
+            .error_msg = "Cannot lex null line"
+        };
+    }
+
     token_list_t *tokens = token_list_create();
     if (tokens == NULL) {
         return (lex_result_t) {
