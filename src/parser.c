@@ -112,6 +112,14 @@ parse_result_t parser_parse(token_list_t *tokens) {
             };
         }
         case AST_NODE_OK: {
+            if (token_list_peek(tokens).token_kind != LEXER_EOL) {
+                destroy_ast_nodes(root.ast_node);
+                return (parse_result_t) {
+                    .parse_result_kind = PARSER_ERROR,
+                    .error_msg = "Found trailing tokens"
+                };
+            }
+
             ast_t *ast = calloc(1, sizeof(ast_t));
             if (ast == NULL) {
                 destroy_ast_nodes(root.ast_node);
