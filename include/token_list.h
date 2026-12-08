@@ -17,6 +17,4 @@ token_t token_list_poll(token_list_t *token_list);
 
 void token_list_offer(token_list_t *token_list, token_t token);
 
-bool token_list_expect(token_list_t *token_list, token_t expected);
-
 #endif //CREPL_TOKEN_LIST_H

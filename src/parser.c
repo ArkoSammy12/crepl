@@ -417,7 +417,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
                     return expression;
                 }
                 case AST_NODE_OK: {
-                    if (token_list_expect(tokens, (token_t) { .token_kind = LEXER_RIGHT_PARENTHESIS })) {
+                    if (token_list_poll(tokens).token_kind == LEXER_RIGHT_PARENTHESIS) {
                         lhs = expression.ast_node;
                     } else {
                         destroy_ast_node(expression.ast_node);

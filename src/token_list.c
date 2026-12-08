@@ -98,28 +98,3 @@ void token_list_offer(token_list_t *token_list, token_t const token) {
         last->next = new;
     }
 }
-
-bool token_list_expect(token_list_t *token_list, const token_t expected) {
-    if (token_list == NULL) {
-        return false;
-    }
-    token_t const polled = token_list_poll(token_list);
-    switch (polled.token_kind) {
-        case LEXER_NUMBER: {
-            return expected.token_kind == LEXER_NUMBER;
-        }
-        case LEXER_OPERATOR: {
-            return expected.token_kind == LEXER_OPERATOR;
-        }
-        case LEXER_LEFT_PARENTHESIS: {
-            return expected.token_kind == LEXER_LEFT_PARENTHESIS;
-        }
-        case LEXER_RIGHT_PARENTHESIS: {
-            return expected.token_kind == LEXER_RIGHT_PARENTHESIS;
-        }
-        case LEXER_EOL: {
-            return expected.token_kind == LEXER_EOL;
-        }
-    }
-    return false;
-}
