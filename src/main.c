@@ -3,9 +3,11 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include <stdbool.h>
 
 #include "lexer.h"
 #include "parser.h"
+#include "token_list.h"
 
 typedef enum {
     EVAL_ERROR,

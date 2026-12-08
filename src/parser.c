@@ -2,6 +2,9 @@
 
 #include <stdlib.h>
 
+#include "lexer.h"
+#include "token_list.h"
+
 struct ast {
     ast_node_t *root;
 };

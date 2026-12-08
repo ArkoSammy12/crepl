@@ -1,7 +1,7 @@
 #ifndef CREPL_PARSER_H
 #define CREPL_PARSER_H
 
-#include "lexer.h"
+typedef struct token_list token_list_t;
 
 typedef enum unary_operator {
     PARSER_PLUS,

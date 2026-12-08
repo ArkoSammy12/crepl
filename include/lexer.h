@@ -1,7 +1,7 @@
 #ifndef CREPL_LEXER_H
 #define CREPL_LEXER_H
 
-#include "token_list.h"
+typedef struct token_list token_list_t;
 
 typedef enum {
     LEXER_PLUS,

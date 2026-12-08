@@ -3,6 +3,8 @@
 #include <ctype.h>
 #include <stdlib.h>
 
+#include "token_list.h"
+
 lex_result_t lexer_tokenize(char const *line) {
     if (line == NULL) {
         return (lex_result_t) {
