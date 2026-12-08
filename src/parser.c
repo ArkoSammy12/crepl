@@ -35,21 +35,6 @@ static ast_node_result_t parse_term(token_list_t *tokens);
 
 static ast_node_result_t parse_factor(token_list_t *tokens);
 
-static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
-    ast_node_t *node = calloc(1, sizeof(ast_node_t));
-    if (node == NULL) {
-        return (ast_node_result_t) {
-            .ast_node_result_kind = AST_NODE_ERROR,
-            .err_msg = "Failed to allocate AST node"
-        };
-    }
-    *node = ast_node;
-    return (ast_node_result_t) {
-        .ast_node_result_kind = AST_NODE_OK,
-        .ast_node = node
-    };
-}
-
 static void destroy_ast_node(ast_node_t *ast_node) {
     if (ast_node == NULL) {
         return;
@@ -100,6 +85,36 @@ static void destroy_ast_nodes(ast_node_t *ast_node) {
     }
 
     destroy_ast_node(ast_node);
+}
+
+static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
+    ast_node_t *node = calloc(1, sizeof(ast_node_t));
+    if (node == NULL) {
+        switch (ast_node.ast_node_kind) {
+            case PARSER_OPERAND: {
+                break;
+            }
+            case PARSER_UNARY_OPERATION: {
+                destroy_ast_nodes(ast_node.unary_operation.node);
+                break;
+            }
+            case PARSER_BINARY_OPERATION: {
+                destroy_ast_nodes(ast_node.binary_operation.left);
+                destroy_ast_nodes(ast_node.binary_operation.right);
+                break;
+            }
+        }
+
+        return (ast_node_result_t) {
+            .ast_node_result_kind = AST_NODE_ERROR,
+            .err_msg = "Failed to allocate AST node"
+        };
+    }
+    *node = ast_node;
+    return (ast_node_result_t) {
+        .ast_node_result_kind = AST_NODE_OK,
+        .ast_node = node
+    };
 }
 
 parse_result_t parser_parse(token_list_t *tokens) {
@@ -212,8 +227,6 @@ static ast_node_result_t parse_expression_rest(token_list_t *tokens, ast_node_t 
             });
             switch (new_lhs.ast_node_result_kind) {
                 case AST_NODE_ERROR: {
-                    destroy_ast_nodes(lhs);
-                    destroy_ast_nodes(rhs.ast_node);
                     return new_lhs;
                 }
                 case AST_NODE_OK: {
@@ -309,8 +322,6 @@ static ast_node_result_t parse_term_rest(token_list_t *tokens, ast_node_t *lhs) 
             });
             switch (new_lhs.ast_node_result_kind) {
                 case AST_NODE_ERROR: {
-                    destroy_ast_nodes(lhs);
-                    destroy_ast_nodes(rhs.ast_node);
                     return new_lhs;
                 }
                 case AST_NODE_OK: {
