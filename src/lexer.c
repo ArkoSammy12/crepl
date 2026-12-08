@@ -2,6 +2,7 @@
 
 #include <ctype.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #include "token_list.h"
 
