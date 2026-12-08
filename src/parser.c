@@ -45,46 +45,26 @@ static void destroy_ast_node(ast_node_t *ast_node) {
             break;
         }
         case PARSER_UNARY_OPERATION: {
-            ast_node->unary_operation.node = NULL;
-            break;
-        }
-        case PARSER_BINARY_OPERATION: {
-            ast_node->binary_operation.left = NULL;
-            ast_node->binary_operation.right = NULL;
-            break;
-        }
-    }
-
-    free(ast_node);
-}
-
-static void destroy_ast_nodes(ast_node_t *ast_node) {
-    if (ast_node == NULL) {
-        return;
-    }
-
-    switch (ast_node->ast_node_kind) {
-        case PARSER_OPERAND: {
-            break;
-        }
-        case PARSER_UNARY_OPERATION: {
             if (ast_node->unary_operation.node != NULL) {
-                destroy_ast_nodes(ast_node->unary_operation.node);
+                destroy_ast_node(ast_node->unary_operation.node);
+                ast_node->unary_operation.node = NULL;
             }
             break;
         }
         case PARSER_BINARY_OPERATION: {
             if (ast_node->binary_operation.left != NULL) {
-                destroy_ast_nodes(ast_node->binary_operation.left);
+                destroy_ast_node(ast_node->binary_operation.left);
+                ast_node->binary_operation.left = NULL;
             }
             if (ast_node->binary_operation.right != NULL) {
-                destroy_ast_nodes(ast_node->binary_operation.right);
+                destroy_ast_node(ast_node->binary_operation.right);
+                ast_node->binary_operation.right = NULL;
             }
             break;
         }
     }
 
-    destroy_ast_node(ast_node);
+    free(ast_node);
 }
 
 static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
@@ -95,12 +75,12 @@ static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
                 break;
             }
             case PARSER_UNARY_OPERATION: {
-                destroy_ast_nodes(ast_node.unary_operation.node);
+                destroy_ast_node(ast_node.unary_operation.node);
                 break;
             }
             case PARSER_BINARY_OPERATION: {
-                destroy_ast_nodes(ast_node.binary_operation.left);
-                destroy_ast_nodes(ast_node.binary_operation.right);
+                destroy_ast_node(ast_node.binary_operation.left);
+                destroy_ast_node(ast_node.binary_operation.right);
                 break;
             }
         }
@@ -128,7 +108,7 @@ parse_result_t parser_parse(token_list_t *tokens) {
         }
         case AST_NODE_OK: {
             if (token_list_peek(tokens).token_kind != LEXER_EOL) {
-                destroy_ast_nodes(root.ast_node);
+                destroy_ast_node(root.ast_node);
                 return (parse_result_t) {
                     .parse_result_kind = PARSER_ERROR,
                     .error_msg = "Found trailing tokens"
@@ -137,7 +117,7 @@ parse_result_t parser_parse(token_list_t *tokens) {
 
             ast_t *ast = calloc(1, sizeof(ast_t));
             if (ast == NULL) {
-                destroy_ast_nodes(root.ast_node);
+                destroy_ast_node(root.ast_node);
                 return (parse_result_t) {
                     .parse_result_kind = PARSER_ERROR,
                     .error_msg = "Could not allocate AST"
@@ -170,7 +150,7 @@ void parser_destroy_ast(ast_t *ast) {
         return;
     }
     if (ast->root != NULL) {
-        destroy_ast_nodes(ast->root);
+        destroy_ast_node(ast->root);
     }
     free(ast);
 }
@@ -213,7 +193,7 @@ static ast_node_result_t parse_expression_rest(token_list_t *tokens, ast_node_t 
 
     switch (rhs.ast_node_result_kind) {
         case AST_NODE_ERROR: {
-            destroy_ast_nodes(lhs);
+            destroy_ast_node(lhs);
             return rhs;
         }
         case AST_NODE_OK: {
@@ -308,7 +288,7 @@ static ast_node_result_t parse_term_rest(token_list_t *tokens, ast_node_t *lhs) 
 
     switch (rhs.ast_node_result_kind) {
         case AST_NODE_ERROR: {
-            destroy_ast_nodes(lhs);
+            destroy_ast_node(lhs);
             return rhs;
         }
         case AST_NODE_OK: {
@@ -447,7 +427,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
                     if (token_list_expect(tokens, (token_t) { .token_kind = LEXER_RIGHT_PARENTHESIS })) {
                         lhs = expression.ast_node;
                     } else {
-                        destroy_ast_nodes(expression.ast_node);
+                        destroy_ast_node(expression.ast_node);
                         return (ast_node_result_t) {
                             .ast_node_result_kind = AST_NODE_ERROR,
                             .err_msg = "Missing closing parenthesis"
@@ -493,7 +473,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
 
         switch (rhs.ast_node_result_kind) {
             case AST_NODE_ERROR: {
-                destroy_ast_nodes(lhs);
+                destroy_ast_node(lhs);
                 return rhs;
             }
             case AST_NODE_OK: {
