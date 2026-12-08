@@ -45,21 +45,15 @@ static void destroy_ast_node(ast_node_t *ast_node) {
             break;
         }
         case PARSER_UNARY_OPERATION: {
-            if (ast_node->unary_operation.node != NULL) {
-                destroy_ast_node(ast_node->unary_operation.node);
-                ast_node->unary_operation.node = NULL;
-            }
+            destroy_ast_node(ast_node->unary_operation.node);
+            ast_node->unary_operation.node = NULL;
             break;
         }
         case PARSER_BINARY_OPERATION: {
-            if (ast_node->binary_operation.left != NULL) {
-                destroy_ast_node(ast_node->binary_operation.left);
-                ast_node->binary_operation.left = NULL;
-            }
-            if (ast_node->binary_operation.right != NULL) {
-                destroy_ast_node(ast_node->binary_operation.right);
-                ast_node->binary_operation.right = NULL;
-            }
+            destroy_ast_node(ast_node->binary_operation.left);
+            destroy_ast_node(ast_node->binary_operation.right);
+            ast_node->binary_operation.left = NULL;
+            ast_node->binary_operation.right = NULL;
             break;
         }
     }
@@ -90,6 +84,7 @@ static ast_node_result_t make_ast_node(ast_node_t const ast_node) {
             .err_msg = "Failed to allocate AST node"
         };
     }
+
     *node = ast_node;
     return (ast_node_result_t) {
         .ast_node_result_kind = AST_NODE_OK,
@@ -149,9 +144,7 @@ void parser_destroy_ast(ast_t *ast) {
     if (ast == NULL) {
         return;
     }
-    if (ast->root != NULL) {
-        destroy_ast_node(ast->root);
-    }
+    destroy_ast_node(ast->root);
     free(ast);
 }
 
