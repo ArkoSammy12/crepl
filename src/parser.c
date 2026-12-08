@@ -447,6 +447,7 @@ ast_node_result_t parse_factor(token_list_t *tokens) {
                     if (token_list_expect(tokens, (token_t) { .token_kind = LEXER_RIGHT_PARENTHESIS })) {
                         lhs = expression.ast_node;
                     } else {
+                        destroy_ast_nodes(expression.ast_node);
                         return (ast_node_result_t) {
                             .ast_node_result_kind = AST_NODE_ERROR,
                             .err_msg = "Missing closing parenthesis"
