@@ -6,7 +6,7 @@ typedef struct token_list token_list_t;
 typedef enum unary_operator {
     PARSER_PLUS,
     PARSER_NEGATE
-} unary_operator;
+} unary_operator_t;
 
 typedef enum binary_operator {
     PARSER_ADD,
@@ -32,7 +32,7 @@ typedef struct ast_node {
             double value;
         } operand;
         struct {
-            unary_operator unary_operator;
+            unary_operator_t unary_operator;
             struct ast_node *node;
         } unary_operation;
         struct {
